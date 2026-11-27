@@ -1,0 +1,94 @@
+.unlock-page {
+  display: grid;
+  place-items: center;
+  padding: 96px 24px;
+  background: var(--background-1);
+  color: var(--label-1);
+  font-family: "mono", monospace;
+}
+
+.unlock-panel {
+  position: relative;
+  text-align: center;
+  transform: translateY(-18px);
+}
+
+.unlock-label {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--label-2);
+  font-size: 14px;
+  line-height: 20px;
+  cursor: text;
+}
+
+.unlock-entry {
+  position: relative;
+}
+
+/* The real input remains focusable and editable by keyboard and assistive
+   technology; the four circles are its visual representation. */
+.unlock-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.unlock-slots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  cursor: text;
+}
+
+.unlock-slot {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 4px solid var(--label-3);
+  border-radius: 50%;
+  transition: border-color 120ms ease;
+}
+
+.unlock-slot.is-active {
+  border-color: var(--label-1);
+}
+
+.unlock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.unlock-caret {
+  width: 1px;
+  height: 20px;
+  background: currentColor;
+  animation: unlock-caret-blink 1s step-end infinite;
+}
+
+.unlock-status {
+  position: absolute;
+  top: calc(100% + 20px);
+  left: 50%;
+  width: min(360px, calc(100vw - 48px));
+  transform: translateX(-50%);
+  color: var(--label-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@keyframes unlock-caret-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unlock-caret { animation: none; }
+  .unlock-slot { transition: none; }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+.playwright-mcp/
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+.sites-runtime/
+coverage/
+*.log
+.claude/
+.thumbnails/
