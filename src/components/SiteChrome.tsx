@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { ScrambleText } from "./ScrambleText";
 import { ScreenTransition } from "./ScreenTransition";
+import { ScrambleText } from "./ScrambleText";
 import { siteContent } from "../data/site";
+
 
 type SiteChromeProps = {
   path: string;
@@ -183,6 +184,9 @@ export function SiteChrome({ path, dark, themeMode, showScrollIndicator, onNavig
           <nav className="chrome-nav" aria-label="Primary">
             <span className="chrome-clock" aria-label={`Barcelona time ${clock}`}>{`${siteContent.location.code} ${clock}`}</span>
             <a href="/#work" onClick={(event) => navigate(event, "/#work")}><ScrambleText text="WORK" play={scrambleReady} scrambleColors={false} /></a>
+            {path === "/list"
+              ? <a href="/" onClick={(event) => navigate(event, "/")}><ScrambleText text="3D VIEW" play={scrambleReady} scrambleColors={false} /></a>
+              : <a href="/list" onClick={(event) => navigate(event, "/list")}><ScrambleText text="LIST" play={scrambleReady} scrambleColors={false} /></a>}
             <a href="/#contact" onClick={(event) => navigate(event, "/#contact")}><ScrambleText text="CONTACT" play={scrambleReady} scrambleColors={false} /></a>
             <button type="button" aria-label={`Theme: ${themeMode}`} onClick={onToggleTheme} {...hintEvents}><ScrambleText text={themeLabel} play={scrambleReady} scrambleColors={false} /></button>
           </nav>
@@ -201,6 +205,7 @@ export function SiteChrome({ path, dark, themeMode, showScrollIndicator, onNavig
         <nav id="mobile-navigation" className="mobile-menu-panel" aria-label="Mobile navigation">
           <button type="button" onClick={() => go("/")}><ScrambleText text="HOME" /></button>
           <button type="button" onClick={() => go("/#work")}><ScrambleText text="WORK" startDelayMs={400} /></button>
+          <button type="button" onClick={() => go("/list")}><ScrambleText text="LIST" startDelayMs={450} /></button>
           <button type="button" onClick={() => go("/#contact")}><ScrambleText text="CONTACT" startDelayMs={500} /></button>
           <div>
             <span>{`${siteContent.location.code} ${clock}`}</span>

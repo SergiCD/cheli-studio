@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { HomePage } from "./pages/HomePage";
-import { ScreenTransition } from "./components/ScreenTransition";
 import { SiteChrome } from "./components/SiteChrome";
 import { siteContent } from "./data/site";
+import { HomePage } from "./pages/HomePage";
+import { ScreenTransition } from "./components/ScreenTransition";
 
 // Las anclas pertenecen al contenedor de Lenis, no al scroll de window.
 function scrollToHomeSection(hash: string) {
@@ -16,7 +16,9 @@ function normalizePath(pathname: string) {
   return normalized || "/";
 }
 
-// The unlock page is code-split so the home bundle stays lean.
+// /list and /unlock are code-split; the home page stays in the main bundle
+// (lazy-loading it left the intro stuck behind a Suspense boundary).
+const ListPage = lazy(() => import("./pages/ListPage").then((module) => ({ default: module.ListPage })));
 const UnlockPage = lazy(() => import("./pages/UnlockPage").then((module) => ({ default: module.UnlockPage })));
 
 export function App() {
@@ -123,14 +125,15 @@ export function App() {
   }, [path]);
 
   const isUnlock = path === "/unlock/2026";
-  const isNotFound = path !== "/" && !isUnlock;
+  const isList = path === "/list";
+  const isNotFound = path !== "/" && !isUnlock && !isList;
 
   useEffect(() => {
     document.title = isNotFound
         ? "404: This page could not be found."
-        : siteContent.meta.title;
+        : isList ? "Cheli — All projects" : siteContent.meta.title;
     const existingDescription = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (path === "/" || isNotFound) {
+    if (path === "/" || isList || isNotFound) {
       const description = existingDescription ?? document.createElement("meta");
       description.name = "description";
       description.content = siteContent.meta.description;
@@ -138,7 +141,7 @@ export function App() {
     } else {
       existingDescription?.remove();
     }
-  }, [isNotFound, path]);
+  }, [isList, isNotFound, path]);
 
   return (
     <div className="site-root">
@@ -152,6 +155,8 @@ export function App() {
       />
       {path === "/" ? (
         <HomePage dark={dark} onNavigate={navigate} />
+      ) : isList ? (
+        <Suspense fallback={null}><ListPage onNavigate={navigate} /></Suspense>
       ) : isUnlock ? (
         <Suspense fallback={null}><UnlockPage /></Suspense>
       ) : (
