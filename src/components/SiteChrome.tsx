@@ -63,7 +63,7 @@ function ViewportGrid({ width, height }: { width: number; height: number }) {
 }
 
 export function SiteChrome({ path, dark, themeMode, showScrollIndicator, onNavigate, onToggleTheme }: SiteChromeProps) {
-  const [clock, setClock] = useState("--:--");
+  const [clock, setClock] = useState("--:--:--");
   const [clockOffset, setClockOffset] = useState("GMT");
   const [pointer, setPointer] = useState({ x: 1, y: 1 });
   const [hintOpen, setHintOpen] = useState(false);
@@ -93,12 +93,12 @@ export function SiteChrome({ path, dark, themeMode, showScrollIndicator, onNavig
     const update = () => {
       const date = new Date();
       setClock(new Intl.DateTimeFormat("en-GB", {
-        timeZone: siteContent.location.timeZone, hour: "2-digit", minute: "2-digit", hour12: false,
+        timeZone: siteContent.location.timeZone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
       }).format(date));
       setClockOffset(timeZoneOffset(date));
     };
     update();
-    const id = window.setInterval(update, 15_000);
+    const id = window.setInterval(update, 1_000);
     return () => window.clearInterval(id);
   }, []);
 
@@ -168,13 +168,15 @@ export function SiteChrome({ path, dark, themeMode, showScrollIndicator, onNavig
     onPointerLeave: () => setHintOpen(false),
     onPointerDown: () => setHintOpen(false),
   };
+  const immersive = path === "/3d";
+  const contactHref = immersive ? "/3d#contact" : "/#contact";
   const themeLabel = `THEME[${themeMode[0].toUpperCase()}]`;
   const clockDesktop = `${clockOffset} ${siteContent.location.code} ${clock}`;
   const pointerLabel = `${pad(Math.max(1, pointer.x), 4)} X ${pad(Math.max(1, pointer.y), 4)} Y`;
 
   return (
     <>
-      {path === "/" && <ViewportGrid width={viewport.width} height={viewport.height} />}
+      {path === "/3d" && <ViewportGrid width={viewport.width} height={viewport.height} />}
       <header className="site-chrome" aria-label="Site navigation">
         <div className="chrome-top">
           <a className="chrome-brand" href="/" onClick={(event) => navigate(event, "/")}>
@@ -182,12 +184,12 @@ export function SiteChrome({ path, dark, themeMode, showScrollIndicator, onNavig
             <ScrambleText text={siteContent.brand.suffix} play={scrambleReady} scrambleColors={false} />
           </a>
           <nav className="chrome-nav" aria-label="Primary">
-            <span className="chrome-clock" aria-label={`Barcelona time ${clock}`}>{`${siteContent.location.code} ${clock}`}</span>
-            <a href="/#work" onClick={(event) => navigate(event, "/#work")}><ScrambleText text="WORK" play={scrambleReady} scrambleColors={false} /></a>
-            {path === "/list"
-              ? <a href="/" onClick={(event) => navigate(event, "/")}><ScrambleText text="3D VIEW" play={scrambleReady} scrambleColors={false} /></a>
-              : <a href="/list" onClick={(event) => navigate(event, "/list")}><ScrambleText text="LIST" play={scrambleReady} scrambleColors={false} /></a>}
-            <a href="/#contact" onClick={(event) => navigate(event, "/#contact")}><ScrambleText text="CONTACT" play={scrambleReady} scrambleColors={false} /></a>
+            <span className="chrome-clock" aria-label={`Time in ${siteContent.location.city}: ${clock}`}>{`${siteContent.location.city} ${clock}`}</span>
+            {immersive && <a href="/3d#work" onClick={(event) => navigate(event, "/3d#work")}><ScrambleText text="WORK" play={scrambleReady} scrambleColors={false} /></a>}
+            {immersive
+              ? <a href="/" onClick={(event) => navigate(event, "/")}><ScrambleText text="LIST" play={scrambleReady} scrambleColors={false} /></a>
+              : <a href="/3d" onClick={(event) => navigate(event, "/3d")}><ScrambleText text="3D VIEW" play={scrambleReady} scrambleColors={false} /></a>}
+            <a href={contactHref} onClick={(event) => navigate(event, contactHref)}><ScrambleText text="CONTACT" play={scrambleReady} scrambleColors={false} /></a>
             <button type="button" aria-label={`Theme: ${themeMode}`} onClick={onToggleTheme} {...hintEvents}><ScrambleText text={themeLabel} play={scrambleReady} scrambleColors={false} /></button>
           </nav>
           <button className={`mobile-menu${menuOpen ? " is-open" : ""}`} type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={toggleMenu}>
@@ -203,12 +205,11 @@ export function SiteChrome({ path, dark, themeMode, showScrollIndicator, onNavig
       )}
       {menuOpen && (
         <nav id="mobile-navigation" className="mobile-menu-panel" aria-label="Mobile navigation">
-          <button type="button" onClick={() => go("/")}><ScrambleText text="HOME" /></button>
-          <button type="button" onClick={() => go("/#work")}><ScrambleText text="WORK" startDelayMs={400} /></button>
-          <button type="button" onClick={() => go("/list")}><ScrambleText text="LIST" startDelayMs={450} /></button>
-          <button type="button" onClick={() => go("/#contact")}><ScrambleText text="CONTACT" startDelayMs={500} /></button>
+          <button type="button" onClick={() => go("/")}><ScrambleText text="LIST" /></button>
+          <button type="button" onClick={() => go("/3d")}><ScrambleText text="3D VIEW" startDelayMs={400} /></button>
+          <button type="button" onClick={() => go(contactHref)}><ScrambleText text="CONTACT" startDelayMs={500} /></button>
           <div>
-            <span>{`${siteContent.location.code} ${clock}`}</span>
+            <span>{`${siteContent.location.city} ${clock}`}</span>
             <button type="button" onClick={onToggleTheme}><ScrambleText text={themeLabel} scrambleColors={false} /></button>
           </div>
         </nav>

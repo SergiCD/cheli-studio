@@ -3,10 +3,14 @@ import { SiteChrome } from "./components/SiteChrome";
 import { siteContent } from "./data/site";
 import { HomePage } from "./pages/HomePage";
 import { ScreenTransition } from "./components/ScreenTransition";
+import { introHasPlayed } from "./components/IntroLoader";
 
-// Las anclas pertenecen al contenedor de Lenis, no al scroll de window.
+/** The list is the front door; the immersive 3D version lives at /3d. */
+export const IMMERSIVE_PATH = "/3d";
+
+// Las anclas pertenecen al contenedor de scroll de cada vista, no al de window.
 function scrollToHomeSection(hash: string) {
-  const scroller = document.querySelector<HTMLElement>(".home-scroller");
+  const scroller = document.querySelector<HTMLElement>(".home-scroller, .list-page");
   const target = document.getElementById(hash.slice(1));
   if (scroller && (target || !hash)) scroller.scrollTo({ top: target?.offsetTop ?? 0, behavior: "smooth" });
 }
@@ -16,7 +20,7 @@ function normalizePath(pathname: string) {
   return normalized || "/";
 }
 
-// /list and /unlock are code-split; the home page stays in the main bundle
+// The list and /unlock are code-split; the 3D page stays in the main bundle
 // (lazy-loading it left the intro stuck behind a Suspense boundary).
 const ListPage = lazy(() => import("./pages/ListPage").then((module) => ({ default: module.ListPage })));
 const UnlockPage = lazy(() => import("./pages/UnlockPage").then((module) => ({ default: module.UnlockPage })));
@@ -92,7 +96,8 @@ export function App() {
     }
 
     const nextPath = normalizePath(url.pathname);
-    if (nextPath === path) {
+    // The first visit to the 3D view opens with its own loader, so the dot transition would only double it.
+    if (nextPath === path || (nextPath === IMMERSIVE_PATH && !introHasPlayed())) {
       applyInternalNavigation(href);
       return;
     }
@@ -125,15 +130,16 @@ export function App() {
   }, [path]);
 
   const isUnlock = path === "/unlock/2026";
-  const isList = path === "/list";
-  const isNotFound = path !== "/" && !isUnlock && !isList;
+  const isImmersive = path === IMMERSIVE_PATH;
+  const isList = path === "/" || path === "/list";
+  const isNotFound = !isImmersive && !isUnlock && !isList;
 
   useEffect(() => {
     document.title = isNotFound
         ? "404: This page could not be found."
-        : isList ? "Cheli — All projects" : siteContent.meta.title;
+        : siteContent.meta.title;
     const existingDescription = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (path === "/" || isList || isNotFound) {
+    if (isImmersive || isList || isNotFound) {
       const description = existingDescription ?? document.createElement("meta");
       description.name = "description";
       description.content = siteContent.meta.description;
@@ -141,7 +147,7 @@ export function App() {
     } else {
       existingDescription?.remove();
     }
-  }, [isList, isNotFound, path]);
+  }, [isImmersive, isList, isNotFound, path]);
 
   return (
     <div className="site-root">
@@ -153,7 +159,7 @@ export function App() {
         onNavigate={navigate}
         onToggleTheme={() => setThemeMode((value) => value === "auto" ? "light" : value === "light" ? "dark" : "auto")}
       />
-      {path === "/" ? (
+      {isImmersive ? (
         <HomePage dark={dark} onNavigate={navigate} />
       ) : isList ? (
         <Suspense fallback={null}><ListPage onNavigate={navigate} /></Suspense>

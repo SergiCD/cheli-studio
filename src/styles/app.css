@@ -1352,7 +1352,7 @@ a {
 }
 
 /* Reloj de Barcelona en la barra superior: sustituye al HUD inferior, que pisaba el contenido */
-.chrome-clock { font-size: 16px; color: var(--label-2); }
+.chrome-clock { font-size: 16px; color: var(--label-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Fuera del hero, la barra superior lleva fondo para que no se monte sobre las tarjetas */
 .site-chrome::before {

@@ -12,13 +12,15 @@
 .list-intro {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: end;
+  align-items: start;
   gap: 24px 16px;
   padding-bottom: 120px;
 }
 
 .list-intro h1 {
   grid-column: 1 / span 5;
+  grid-row: 1 / span 2;
+  margin-top: -0.06em;
   margin: 0;
   font-family: "tiktok", sans-serif;
   font-size: clamp(56px, 7vw, 120px);
@@ -28,8 +30,15 @@
   font-variation-settings: "wdth" 120;
 }
 
+.list-bio {
+  display: grid;
+  grid-column: 7 / span 5;
+  gap: 16px;
+}
+
+.list-bio p:last-child { color: var(--label-2); }
+
 .list-intro p {
-  grid-column: 7 / span 4;
   margin: 0;
   font-size: 18px;
   line-height: 1.4;
@@ -37,8 +46,8 @@
 }
 
 .list-switch {
-  grid-column: 11 / span 2;
-  justify-self: end;
+  grid-column: 7 / span 5;
+  justify-self: start;
   font-family: "mono", monospace;
   font-size: 13px;
   color: var(--label-1);
@@ -172,8 +181,8 @@
 @media (max-width: 1023px) {
   .list-inner { padding: 136px 24px 48px; }
   .list-intro h1 { grid-column: 1 / -1; }
-  .list-intro p { grid-column: 1 / span 8; }
-  .list-switch { grid-column: 9 / span 4; }
+  .list-bio { grid-column: 1 / span 9; }
+  .list-switch { grid-column: 1 / span 9; }
   .list-title { grid-column: 1 / span 6; }
   .list-kind { grid-column: 7 / span 3; }
   .list-stack { display: none; }
@@ -184,7 +193,8 @@
   .list-inner { padding: 112px 24px 40px; }
   .list-intro { display: block; padding-bottom: 72px; }
   .list-intro h1 { font-size: 22vw; }
-  .list-intro p { margin-top: 24px; font-size: 16px; }
+  .list-bio { margin-top: 24px; }
+  .list-intro p { font-size: 16px; }
   .list-switch { display: inline-block; margin-top: 24px; }
   .list-group { margin-bottom: 64px; }
   .list-group a { grid-template-columns: 1fr auto; gap: 6px 16px; padding: 16px 0 14px; }

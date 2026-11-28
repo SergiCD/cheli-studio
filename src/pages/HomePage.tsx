@@ -126,7 +126,7 @@ export function HomePage({ dark, onNavigate }: HomePageProps) {
         <section className="home-hero grid-lines">
           <div className="hero-kicker">{siteContent.hero.kicker[0]}<br />{siteContent.hero.kicker[1]}</div>
           <p className="hero-principle">{siteContent.hero.principle}</p>
-          <p className="hero-bio">{siteContent.hero.bioBeforePrivate} <a className="redacted" aria-label={siteContent.hero.privateLabel} href="/unlock/2026?return=%2F" onClick={(event) => navigate(event, "/unlock/2026?return=%2F")}>■■■■■■</a>. {siteContent.hero.bioAfterPrivate}</p>
+          <p className="hero-bio">{siteContent.hero.bioBeforePrivate} <a className="redacted" aria-label={siteContent.hero.privateLabel} href="/unlock/2026?return=%2F3d" onClick={(event) => navigate(event, "/unlock/2026?return=%2F3d")}>■■■■■■</a>. {siteContent.hero.bioAfterPrivate}</p>
           <h1>{siteContent.hero.headline[0]}<br />{" "}{siteContent.hero.headline[1]}<br />{" "}{siteContent.hero.headline[2]}</h1>
         </section>
 

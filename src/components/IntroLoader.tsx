@@ -2,9 +2,10 @@ import { useProgress } from "@react-three/drei";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ScreenTransition } from "./ScreenTransition";
 
-// Entry loading belongs to the document's initial home route. If this bundle
-// was booted on an article, a later client-side return home must not replay it.
-let introHasPlayed = window.location.pathname !== "/";
+// The loader plays the first time the 3D view opens in this visit, whether the
+// visitor lands on /3d or switches to it from the list.
+let introPlayed = false;
+export const introHasPlayed = () => introPlayed;
 
 /** Tiempo mínimo en pantalla, para que con todo en caché no sea un parpadeo. */
 const MIN_MS = 1_200;
@@ -21,7 +22,7 @@ type Phase = "loading" | "complete" | "leaving";
  * y a las fuentes; después abre la web con la transición de puntos.
  */
 export function IntroLoader() {
-  const [visible, setVisible] = useState(() => !introHasPlayed);
+  const [visible, setVisible] = useState(() => !introPlayed);
   const [open, setOpen] = useState(true);
   const [phase, setPhase] = useState<Phase>("loading");
   const [shown, setShown] = useState(0);
@@ -45,7 +46,7 @@ export function IntroLoader() {
 
   useEffect(() => {
     if (!visible) return;
-    introHasPlayed = true;
+    introPlayed = true;
     document.documentElement.classList.add("intro-active");
     document.fonts.ready.then(() => setFontsReady(true));
     const start = performance.now();

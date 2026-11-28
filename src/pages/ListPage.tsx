@@ -49,7 +49,7 @@ export function ListPage({ onNavigate }: { onNavigate: (href: string) => void })
   const toHome = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    onNavigate("/");
+    onNavigate("/3d");
   };
 
   const list = (title: string, rows: Row[]) => (
@@ -82,17 +82,16 @@ export function ListPage({ onNavigate }: { onNavigate: (href: string) => void })
       <div className="list-inner">
         <header className="list-intro">
           <h1>{siteContent.owner.fullName}</h1>
-          <p>
-            Web designer and developer in {siteContent.location.city}. I design websites from the brand up
-            and build them myself. Here is everything, in one list.
-          </p>
-          <a className="list-switch" href="/" onClick={toHome}>See the immersive version <span aria-hidden="true">→</span></a>
+          <div className="list-bio">
+            {siteContent.list.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <a className="list-switch" href="/3d" onClick={toHome}>{siteContent.list.switchLabel} <span aria-hidden="true">→</span></a>
         </header>
 
         {list("Web design", webRows)}
         {list("Creative code", codeRows)}
 
-        <footer className="list-footer">
+        <footer className="list-footer" id="contact">
           <span>{siteContent.contact.locationLabel}</span>
           <span className="list-socials">
             {siteContent.contact.socials.map((social) => (

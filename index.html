@@ -34,7 +34,7 @@
     <script>
       (function () {
         var boot = document.querySelector(".boot-loader");
-        if (location.pathname !== "/") boot.remove();
+        if (location.pathname.replace(/\/+$/, "") !== "/3d") boot.remove();
       })();
     </script>
     <div id="root"></div>

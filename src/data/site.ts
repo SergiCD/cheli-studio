@@ -31,6 +31,13 @@ export const siteContent = {
     "Every website I make starts with the brand: its name, its colours, its character and the way it moves. The site is where all of that comes alive.",
     "Then I build it myself. I come from marketing and product, so I design for the person who scrolls the site, not only for the one who signs it off. AI is part of the toolkit: a fast collaborator, never the author.",
   ],
+  list: {
+    intro: [
+      "I'm Cheli, a web designer and developer based in Barcelona. Every website I make starts from the brand: its name, its colours, its character and the way it moves. Then I build it myself, motion and code included, so nothing gets lost between the idea and the result.",
+      "By day I work across performance marketing, design and development. The rest of the time goes into the projects below: brand sites, launch landings, unofficial concepts for brands I like and small interactive toys.",
+    ],
+    switchLabel: "Take the long way: the 3D version",
+  },
   media: {
     portrait: "/img/cheli-cantero.webp",
     portraitAlt: "Portrait of Cheli",

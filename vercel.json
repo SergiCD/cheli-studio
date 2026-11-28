@@ -12,7 +12,7 @@
       "handle": "filesystem"
     },
     {
-      "src": "/(?:unlock/2026|list)/?",
+      "src": "/(?:unlock/2026|list|3d)/?",
       "dest": "/index.html"
     },
     {
