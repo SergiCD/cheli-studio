@@ -99,13 +99,14 @@ export const appProjects = [
 ] as const;
 
 // Índice editorial del capítulo Web design, debajo de la rejilla de capturas.
-// Su interacción se resuelve con color y tipografía, sin una imagen secundaria.
+// En la 3D se resuelve con color y tipografía; en la lista, `image` se muestra al pasar el ratón.
 export const additionalProjects = [
   {
     title: "Pocket Beasts",
     displayTitle: "POCKET BEASTS",
     year: "2026",
     href: "https://jollybeast-collector-three.vercel.app/",
+    image: "/work/cheli/pocket-beasts.webp",
     kind: "Collectible card shop",
     description: "JollyBeast's collectible card brand and shop: card sets, checklists and drops.",
     tags: ["Brand", "E-commerce", "Motion"],
@@ -117,6 +118,7 @@ export const additionalProjects = [
     displayTitle: "POPEYE",
     year: "2026",
     href: "https://popeye-mag-site.vercel.app/",
+    image: "/work/cheli/popeye.webp",
     kind: "Magazine web concept",
     description: "An editorial web concept for a city-culture magazine: independent print, everyday details and personal style.",
     tags: ["Art direction", "Interaction", "Editorial"],
@@ -129,6 +131,7 @@ export const additionalProjects = [
     displayTitle: "SUELA",
     year: "2026",
     href: "https://suelasite-seven.vercel.app/",
+    image: "/work/cheli/suela.webp",
     kind: "Brand concept",
     description: "A sneaker and street culture brand concept: identity, drops and the site that carries them.",
     tags: ["Brand", "Art direction", "HTML · CSS"],
@@ -140,6 +143,7 @@ export const additionalProjects = [
     displayTitle: "HOLO ARCHIVE",
     year: "2026",
     href: "https://pokemon-web-wheat.vercel.app/tcg",
+    image: "/work/cheli/holo-archive.webp",
     kind: "90s-style collector’s site",
     description: "A trading card collection presented as a personal homepage from the late 90s.",
     tags: ["Art direction", "Astro", "Retro web"],

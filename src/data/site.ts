@@ -33,7 +33,7 @@ export const siteContent = {
   ],
   list: {
     intro: [
-      "I'm Cheli, a web designer and developer based in Barcelona. Every website I make starts from the brand: its name, its colours, its character and the way it moves. Then I build it myself, motion and code included, so nothing gets lost between the idea and the result.",
+      "I'm Cheli, a web designer and developer based in Barcelona. Every website I make starts from the brand: its name, its colours, its character and the way it moves. I design and develop everything myself, bringing ideas to life through code, interaction and motion, so nothing gets lost between the concept and the final experience.",
       "By day I work across performance marketing, design and development. The rest of the time goes into the projects below: brand sites, launch landings, unofficial concepts for brands I like and small interactive toys.",
     ],
     switchLabel: "Take the long way: the 3D version",

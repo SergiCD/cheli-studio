@@ -20,6 +20,13 @@ mkdirSync(rawDir, { recursive: true });
 // plate: color de la lámina. ratio: 16/10 para web, 5/4 para apps. hide: selectores a ocultar.
 const shots = [
   // PaiPai: la intro del hero (派 y wordmark) tarda ~2 s; lámina en el verde de la marca.
+  // Índice de la lista (vista previa al pasar el ratón). Lámina = color de acento de cada fila.
+  { slug: "pocket-beasts", url: "https://jollybeast-collector-three.vercel.app/", plate: "#3a47a8", ratio: 16 / 10,
+    // La portada es una intro; la sección "Pocket Beasts" (un scroll más abajo) enseña mejor el proyecto.
+    before: async (page) => { await page.mouse.move(700, 450); await page.mouse.wheel(0, 900); await page.waitForTimeout(3000); } },
+  { slug: "popeye", url: "https://popeye-mag-site.vercel.app/", plate: "#345d50", ratio: 16 / 10, wait: 5000 },
+  { slug: "suela", url: "https://suelasite-seven.vercel.app/", plate: "#1b1a17", ratio: 16 / 10 },
+  { slug: "holo-archive", url: "https://pokemon-web-wheat.vercel.app/tcg", plate: "#e8b93f", ratio: 16 / 10 },
   { slug: "paipai", url: "https://paipai-toy.vercel.app/", plate: "#0D9687", ratio: 16 / 10, wait: 5000 },
   { slug: "untal-bakery", url: "https://untal.vercel.app/", plate: "#6b0b0c", ratio: 16 / 10, wait: 6000 },
   // MSI 2025: la intro del hero tarda ~4 s; se espera a que las letras se asienten.
