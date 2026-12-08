@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { additionalProjects, appProjects, webProjects } from "../data/projects";
 import { siteContent } from "../data/site";
+import { LanguageList, SkillGrid, VaultRow } from "../components/ListProfile";
 import "../styles/list.css";
 
 type Row = {
@@ -88,8 +89,11 @@ export function ListPage({ onNavigate }: { onNavigate: (href: string) => void })
           <a className="list-switch" href="/3d" onClick={toHome}>{siteContent.list.switchLabel} <span aria-hidden="true">→</span></a>
         </header>
 
+        <SkillGrid />
         {list("Web design", webRows)}
         {list("Creative code", codeRows)}
+        <LanguageList />
+        <VaultRow />
 
         <footer className="list-footer" id="contact">
           <span>{siteContent.contact.locationLabel}</span>

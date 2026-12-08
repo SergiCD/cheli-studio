@@ -138,6 +138,113 @@
 .list-socials a { color: var(--label-1); text-decoration: none; }
 .list-socials a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+/* Skills: logos in the order of the profile, each with its group. */
+.list-skills ul {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.skill {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 22px 0 18px;
+  border-top: 1px solid var(--line);
+}
+
+.skill-logo {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  margin-bottom: 8px;
+}
+
+.skill-logo img { max-width: none; }
+.dark .skill-logo img.is-ink { filter: invert(1) hue-rotate(180deg); }
+
+.skill-name {
+  font-family: "tiktok", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.skill-group {
+  font-family: "mono", monospace;
+  font-size: 13px;
+  color: var(--label-2);
+}
+
+/* Languages: the greeting, the language and a CEFR bar (A1 to C2). */
+.list-languages li {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0 16px;
+  border-top: 1px solid var(--line);
+}
+
+.lang-meter {
+  display: flex;
+  grid-column: 9 / span 3;
+  gap: 4px;
+}
+
+.lang-meter span {
+  flex: 1;
+  height: 6px;
+  background: var(--label-4);
+}
+
+.lang-meter .is-on { background: var(--label-1); }
+
+/* Cheli Vault: the padlock opens and a lime band sweeps the row. */
+.list-group a.vault-row {
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.vault-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -16px;
+  z-index: -1;
+  background: var(--accent-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.vault-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.vault-lock {
+  flex: none;
+  width: 0.8em;
+  height: 1em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+}
+
+.vault-shackle { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.list-vault .vault-description { grid-column: 6 / span 4; }
+.list-vault .list-year { grid-column: 10 / span 3; }
+
+.vault-row:is(:hover, :focus-visible)::before { transform: scaleX(1); }
+.vault-row:is(:hover, :focus-visible) .vault-shackle { transform: translateY(-6px); }
+.list-group a.vault-row:is(:hover, :focus-visible) :is(.list-title, .list-kind, .list-year) { color: #0e0f0b; }
+
 /* Preview that follows the pointer (desktop only). */
 .list-preview {
   position: fixed;
@@ -187,6 +294,12 @@
   .list-kind { grid-column: 7 / span 3; }
   .list-stack { display: none; }
   .list-year { grid-column: 10 / span 3; }
+  .list-skills ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .list-languages .list-kind { grid-column: 7 / span 2; }
+  .lang-meter { grid-column: 9 / span 3; }
+  .list-languages .list-year { grid-column: 12; }
+  .list-vault .vault-description { grid-column: 7 / span 6; }
+  .list-vault .list-year { grid-column: 1 / -1; justify-self: start; }
 }
 
 @media (max-width: 639px) {
@@ -202,9 +315,19 @@
   .list-kind { grid-column: 1; }
   .list-year { grid-column: 2; }
   .list-footer { flex-direction: column; }
+  .list-skills ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skill { padding: 18px 0 14px; }
+  .list-languages li { grid-template-columns: 1fr auto; gap: 10px 16px; padding: 16px 0 14px; }
+  .list-languages .list-kind { grid-column: 1; }
+  .list-languages .list-year { grid-column: 2; }
+  .lang-meter { grid-column: 1 / -1; grid-row: 3; }
+  .list-vault .vault-description,
+  .list-vault .list-year { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .list-title,
-  .list-preview { transition: none; }
+  .list-preview,
+  .vault-row::before,
+  .vault-shackle { transition: none; }
 }
