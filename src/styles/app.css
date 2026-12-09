@@ -867,6 +867,15 @@ a {
   color: var(--panel-muted);
 }
 
+/* Work in progress: a small lime tag beside the kind. */
+.app-status {
+  margin-left: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #c0fe04;
+  color: #0e0f0b;
+}
+
 .app-button {
   justify-self: start;
   margin-top: 12px;

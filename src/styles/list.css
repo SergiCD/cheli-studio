@@ -103,6 +103,19 @@
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Work in progress, in the site's lime. */
+.list-status {
+  margin-left: 12px;
+  padding: 3px 6px 2px;
+  border-radius: 3px;
+  background: var(--accent-lime);
+  color: #0e0f0b;
+  font-family: "mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
 .list-kind,
 .list-stack,
 .list-year {
