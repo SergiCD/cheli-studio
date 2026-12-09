@@ -200,12 +200,12 @@ export function HomePage({ dark, onNavigate }: HomePageProps) {
                 </div>
                 <div className="app-body">
                   <div className="app-top">
-                    <span>{item.kind}</span>
+                    <span>{item.kind}{"status" in item && <span className="app-status">{item.status}</span>}</span>
                     <StackSwap label={item.year} stack={item.stack} />
                   </div>
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
-                  <span className="app-button">Open app <span aria-hidden="true">↗</span></span>
+                  <span className="app-button">{"cta" in item ? item.cta : "Open app"} <span aria-hidden="true">↗</span></span>
                 </div>
               </a>
             ))}

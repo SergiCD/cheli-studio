@@ -46,6 +46,13 @@ const shots = [
       await page.getByText("Luck served").waitFor({ timeout: 20000 }).catch(() => {});
       await page.waitForTimeout(1500);
     } },
+  { slug: "cheli-vault", url: "https://cheli-vault.vercel.app/", plate: "#c0fe04", ratio: 5 / 4, viewport: { width: 1200, height: 1000 }, wait: 3000 },
+  // World Cup 2026: private game behind a sign-up; the public face is its onboarding screen.
+  { slug: "world-cup-2026", url: "https://cheli-cup.vercel.app/", plate: "#b8902f", ratio: 5 / 4, viewport: { width: 1200, height: 1000 }, wait: 4000 },
+  // Budget Control is not deployed yet: run its repo locally (`npm run dev -- --port 5174`).
+  // Mobile-first, so it is shot at phone size; the bubbles need a few seconds to settle.
+  { slug: "budget-control", url: process.env.BUDGET_URL ?? "http://localhost:5174/", plate: "#3d63f0", ratio: 5 / 4,
+    viewport: { width: 390, height: 844 }, scale: 0.34, wait: 5000 },
 ];
 
 const only = process.argv.slice(2);

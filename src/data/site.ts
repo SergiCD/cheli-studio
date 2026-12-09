@@ -21,15 +21,15 @@ export const siteContent = {
   },
   hero: {
     kicker: ["Design", "engineer"],
-    principle: "React, TypeScript, motion and WebGL, with a designer's eye",
+    principle: "Frontend developer with a designer's eye",
     bioBeforePrivate: "I'm Cheli, a frontend developer working across performance marketing, design and development at",
     bioAfterPrivate: "Outside work I build interactive sites end to end, in React and TypeScript, and I design them too, so nothing gets lost between the idea and the code.",
     privateLabel: "Protected company — enter passcode to reveal",
     headline: ["DESIGNED", "AND BUILT", "END TO END"],
   },
   about: [
-    "I build interfaces in React and TypeScript, and I care about how they move: GSAP timelines, WebGL scenes and the small interactions that make a page feel alive. I work in small, reviewed pull requests, with typed code, CI and every breakpoint checked in a real browser.",
-    "I come from design and marketing, so I start from the brand and from the person using the page, and I speak the designer's language. AI is part of the toolkit: a fast collaborator, never the author.",
+    "I build React and TypeScript interfaces, with the motion and WebGL that make them feel alive.",
+    "I come from design and marketing, so I start from the brand and the person using the page.",
   ],
   list: {
     intro: [

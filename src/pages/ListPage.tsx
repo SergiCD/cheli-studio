@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { additionalProjects, appProjects, listFeatured, webProjects } from "../data/projects";
+import { additionalProjects, appProjects, listFeatured, listHidden, webProjects } from "../data/projects";
 import { siteContent } from "../data/site";
 import { LanguageList, SkillGrid, VaultRow } from "../components/ListProfile";
 import "../styles/list.css";
@@ -10,6 +10,7 @@ type Row = {
   kind: string;
   year: string;
   stack: readonly string[];
+  status?: string;
   // Either a screenshot or, for index projects without one, a colour card with the name.
   image?: string;
   accent?: string;
@@ -20,9 +21,10 @@ const allRows: Row[] = [
   ...webProjects.map((item) => ({ ...item })),
   ...appProjects.map((item) => ({ ...item })),
   ...additionalProjects.map((item) => ({ ...item, stack: item.tags })),
-];
+].filter((row) => !listHidden.includes(row.title));
 const featuredRows = listFeatured.flatMap((title) => allRows.filter((row) => row.title === title));
-const moreRows = allRows.filter((row) => !listFeatured.includes(row.title));
+// Newest first, so the older side projects sit at the bottom.
+const moreRows = allRows.filter((row) => !listFeatured.includes(row.title)).sort((a, b) => Number(b.year) - Number(a.year));
 
 /**
  * The quiet version of the portfolio: every project as a line of text,
@@ -81,7 +83,10 @@ export function ListPage({ onNavigate }: { onNavigate: (href: string) => void })
               onPointerLeave={() => setPreview(null)}
               onFocus={() => setPreview(null)}
             >
-              <span className="list-title">{row.title}</span>
+              <span className="list-title">
+                {row.title}
+                {row.status && <span className="list-status">{row.status}</span>}
+              </span>
               <span className="list-kind">{row.kind}</span>
               <span className="list-stack">{row.stack.join(", ")}</span>
               <span className="list-year">{row.year}<span aria-hidden="true"> ↗</span></span>
