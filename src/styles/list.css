@@ -180,8 +180,17 @@
   white-space: nowrap;
 }
 
-.skill img { max-width: none; }
-.dark .skill img.is-ink { filter: invert(1) hue-rotate(180deg); }
+/* Logos in black and white, so the stack reads as one quiet block. */
+.skill img { max-width: none; filter: brightness(0); }
+.dark .skill img { filter: brightness(0) invert(1); }
+
+/* Marks with letters cut out of a shape would turn into solid blocks as silhouettes, so they go grey instead. */
+.skill img:is([src*="php"], [src*="postgresql"], [src*="webgl"]) { filter: grayscale(1) contrast(1.3); }
+/* TS and JS become dark squares with white letters, like the rest of the set. */
+.skill img[src*="typescript"] { filter: grayscale(1) contrast(4); }
+.skill img[src*="javascript"] { filter: grayscale(1) invert(1); }
+.dark .skill img:is([src*="typescript"], [src*="javascript"], [src*="php"], [src*="postgresql"]) { filter: grayscale(1) contrast(1.3) brightness(1.4); }
+.dark .skill img[src*="webgl"] { filter: grayscale(1) invert(1); }
 
 /* Languages: the greeting, the language and a CEFR bar (A1 to C2). */
 .list-languages li {
