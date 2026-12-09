@@ -44,5 +44,5 @@ export const vault = {
   title: "Cheli Vault",
   description: "My library of interactive components, fonts and resources.",
   cta: "Open the vault",
-  href: "https://github.com/SergiCD/cheli-vault",
+  href: "https://cheli-vault.vercel.app/",
 } as const;

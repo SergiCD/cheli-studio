@@ -2,8 +2,8 @@ export const siteContent = {
   owner: {
     fullName: "Cheli",
     shortName: "Cheli",
-    role: "Web designer & developer",
-    specialties: ["Web design", "Brand design", "Development"],
+    role: "Frontend developer",
+    specialties: ["Frontend development", "Motion & WebGL", "Web design"],
     experience: "3 years",
   },
   brand: {
@@ -16,25 +16,25 @@ export const siteContent = {
     timeZone: "Europe/Madrid",
   },
   meta: {
-    title: "Cheli — Web designer & developer in Barcelona",
-    description: "Cheli is a web designer and developer in Barcelona who starts every website from the brand and builds immersive sites end to end, motion and code included.",
+    title: "Cheli — Frontend developer in Barcelona",
+    description: "Cheli is a frontend developer in Barcelona with a design background, building React and TypeScript interfaces with motion, 3D and WebGL.",
   },
   hero: {
-    kicker: ["Brand-led", "web design"],
-    principle: "Brand, motion and code in one pair of hands",
-    bioBeforePrivate: "I'm Cheli, working across performance marketing, design, and development at",
-    bioAfterPrivate: "Outside work, I design websites from the brand up and build them myself, so nothing gets lost between the idea and the code.",
+    kicker: ["Design", "engineer"],
+    principle: "React, TypeScript, motion and WebGL, with a designer's eye",
+    bioBeforePrivate: "I'm Cheli, a frontend developer working across performance marketing, design and development at",
+    bioAfterPrivate: "Outside work I build interactive sites end to end, in React and TypeScript, and I design them too, so nothing gets lost between the idea and the code.",
     privateLabel: "Protected company — enter passcode to reveal",
-    headline: ["BRANDS YOU", "CAN SCROLL", "THROUGH"],
+    headline: ["DESIGNED", "AND BUILT", "END TO END"],
   },
   about: [
-    "Every website I make starts with the brand: its name, its colours, its character and the way it moves. The site is where all of that comes alive.",
-    "Then I build it myself. I come from marketing and product, so I design for the person who scrolls the site, not only for the one who signs it off. AI is part of the toolkit: a fast collaborator, never the author.",
+    "I build interfaces in React and TypeScript, and I care about how they move: GSAP timelines, WebGL scenes and the small interactions that make a page feel alive. I work in small, reviewed pull requests, with typed code, CI and every breakpoint checked in a real browser.",
+    "I come from design and marketing, so I start from the brand and from the person using the page, and I speak the designer's language. AI is part of the toolkit: a fast collaborator, never the author.",
   ],
   list: {
     intro: [
-      "I'm Cheli, a web designer and developer based in Barcelona. Every website I make starts from the brand: its name, its colours, its character and the way it moves. I design and develop everything myself, bringing ideas to life through code, interaction and motion, so nothing gets lost between the concept and the final experience.",
-      "By day I work across performance marketing, design and development. The rest of the time goes into the projects below: brand sites, launch landings, unofficial concepts for brands I like and small interactive toys.",
+      "I'm Cheli, a frontend developer in Barcelona with a design background. I build React and TypeScript interfaces with motion, 3D and WebGL, and I design what I build, so nothing gets lost between the idea and the code.",
+      "By day I work across performance marketing, design and development. The projects below are what I build around it: web apps, interactive experiments, launch landings and brand sites.",
     ],
     switchLabel: "Take the long way: the 3D version",
   },
@@ -44,11 +44,23 @@ export const siteContent = {
     signature: "/img/cheli.svg",
   },
   chapters: {
-    web: "Brands turned into websites. Identity, motion and code, designed and built by the same hands.",
-    development: "Small tools and interactive toys I code for fun. Open one and play.",
-    principles: "How a brand becomes a website, in four habits. Each one left a mark on a real project.",
+    web: "Sites I designed and built end to end: React, Astro and GSAP, with WebGL when the idea needs it.",
+    development: "Web apps and interactive toys. Open one and play.",
+    principles: "How I work, in four habits: two from code, two from design. Each one shows in a real project.",
   },
   principles: [
+    {
+      title: "Small pull requests, always reviewed",
+      body: "One feature per pull request, around 400 lines at most, so a reviewer can read every change. Nothing merges until CI is green.",
+      example: "Cheli Vault went up in 19 merged pull requests",
+      href: "https://github.com/SergiCD/cheli-vault/pulls?q=is%3Apr+is%3Amerged",
+    },
+    {
+      title: "Check it in a real browser",
+      body: "Every section is checked at desktop, tablet and phone size, with keyboard and reduced motion, before the next one starts. AI speeds that loop up; the final call stays mine.",
+      example: "Unta'l went up one section at a time",
+      href: "https://untal.vercel.app/",
+    },
     {
       title: "Find what only this brand has",
       body: "Before any layout I look for the one sign nobody else can use. Everything else on the page is built around it.",
@@ -56,26 +68,15 @@ export const siteContent = {
       href: "https://paipai-toy.vercel.app/",
     },
     {
-      title: "Build a section, look, refine",
-      body: "Every section is checked at desktop and phone size and reviewed before the next one starts. Small loops, no big reveal at the end.",
-      example: "Unta'l went up one section at a time",
-      href: "https://untal.vercel.app/",
-    },
-    {
       title: "One strong moment per section",
       body: "Motion has to say something about the subject. If it would work on any other site, it goes.",
       example: "MSI 2025 opens with the trophy, not a fade",
       href: "https://lol-msi-2025.vercel.app/",
     },
-    {
-      title: "AI speeds me up, I decide",
-      body: "I use it for code, cut-outs and missing views. The brief, the taste and the final call stay mine.",
-      example: "PaiPai's missing 360° views were generated, then measured and fixed by hand",
-      href: "https://paipai-toy.vercel.app/",
-    },
   ],
   contact: {
-    headline: ["GOT A BRAND?", "LET'S GIVE IT", "A WEBSITE"],
+    // Closing lines of the 3D page: a sign-off, not a call to get in touch.
+    headline: ["THANKS FOR", "SCROLLING", "THIS FAR"],
     locationLabel: "BARCELONA · SPAIN",
     socials: [
       { label: "LINKEDIN", href: "https://www.linkedin.com/in/sergi-cantero-diaz/" },

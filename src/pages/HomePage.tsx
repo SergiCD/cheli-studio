@@ -139,7 +139,7 @@ export function HomePage({ dark, onNavigate }: HomePageProps) {
 
         <section className="work-section grid-lines" id="work" aria-labelledby="web-work-title">
           <header className="work-chapter">
-            <h2 id="web-work-title">WEB<br />DESIGN</h2>
+            <h2 id="web-work-title">SELECTED<br />WORK</h2>
             <p>{siteContent.chapters.web}</p>
           </header>
 
@@ -164,7 +164,7 @@ export function HomePage({ dark, onNavigate }: HomePageProps) {
             ))}
           </div>
 
-          <ol className="work-index" aria-label="More web design projects">
+          <ol className="work-index" aria-label="More projects">
             {additionalProjects.map((item) => (
               <li key={item.title}>
                 <a
@@ -188,7 +188,7 @@ export function HomePage({ dark, onNavigate }: HomePageProps) {
 
         <section className="apps-section grid-lines" id="apps" aria-labelledby="apps-title">
           <header className="work-chapter">
-            <h2 id="apps-title">CREATIVE<br />CODE</h2>
+            <h2 id="apps-title">APPS &amp;<br />EXPERIMENTS</h2>
             <p>{siteContent.chapters.development}</p>
           </header>
 

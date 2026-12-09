@@ -74,7 +74,7 @@ export function VaultRow() {
         target="_blank"
         rel="noreferrer"
         // The scrambled name is hidden from screen readers, so the link carries its own name.
-        aria-label={`${vault.title}: ${vault.description} Opens GitHub in a new tab.`}
+        aria-label={`${vault.title}: ${vault.description} Opens in a new tab.`}
         onPointerEnter={open}
         onFocus={open}
       >
