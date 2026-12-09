@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { languages, levels, skills, vault } from "../data/profile";
+import { languages, levels, skillGroups, skills, vault } from "../data/profile";
 import { ScrambleText } from "./ScrambleText";
 
 function useReducedMotion() {
@@ -13,25 +13,32 @@ function useReducedMotion() {
   return reduced;
 }
 
+/** The stack as CV rows: a group label, then its tools with their logos. */
 export function SkillGrid() {
   return (
     <section className="list-group list-skills" aria-labelledby="list-skills">
-      <h2 id="list-skills">Skills<span>{skills.length}</span></h2>
-      <ul>
-        {skills.map((skill) => {
-          // Wordmarks sit lower so they weigh the same as the square marks.
-          const height = skill.ratio >= 1.8 ? 22 : 32;
-          return (
-            <li key={skill.name} className="skill">
-              <span className="skill-logo">
-                <img className={skill.ink ? "is-ink" : undefined} src={skill.icon} alt="" height={height} width={Math.round(skill.ratio * height)} />
-              </span>
-              <span className="skill-name" translate="no">{skill.name}</span>
-              <span className="skill-group">{skill.group}</span>
-            </li>
-          );
-        })}
-      </ul>
+      <h2 id="list-skills">Stack<span>{skills.length}</span></h2>
+      <dl>
+        {skillGroups.map((group) => (
+          <div key={group} className="skill-row">
+            <dt>{group}</dt>
+            <dd>
+              <ul>
+                {skills.filter((skill) => skill.group === group).map((skill) => {
+                  // Wordmarks sit lower so they weigh the same as the square marks.
+                  const height = skill.ratio >= 1.8 ? 13 : 18;
+                  return (
+                    <li key={skill.name} className="skill">
+                      <img className={skill.ink ? "is-ink" : undefined} src={skill.icon} alt="" height={height} width={Math.round(skill.ratio * height)} />
+                      <span translate="no">{skill.name}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

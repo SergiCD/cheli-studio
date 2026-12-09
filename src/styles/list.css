@@ -14,7 +14,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: start;
   gap: 24px 16px;
-  padding-bottom: 120px;
+  padding-bottom: 88px;
 }
 
 .list-intro h1 {
@@ -32,7 +32,7 @@
 
 .list-bio {
   display: grid;
-  grid-column: 7 / span 5;
+  grid-column: 6 / span 6;
   gap: 16px;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .list-switch {
-  grid-column: 7 / span 5;
+  grid-column: 6 / span 6;
   justify-self: start;
   font-family: "mono", monospace;
   font-size: 13px;
@@ -138,45 +138,50 @@
 .list-socials a { color: var(--label-1); text-decoration: none; }
 .list-socials a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Skills: logos in the order of the profile, each with its group. */
-.list-skills ul {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  column-gap: 16px;
+/* Stack: one CV row per group, its tools inline with their logos. */
+.list-skills dl {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.skill {
+.skill-row {
   display: grid;
-  justify-items: start;
-  gap: 8px;
-  padding: 22px 0 18px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0 12px;
   border-top: 1px solid var(--line);
 }
 
-.skill-logo {
-  display: flex;
-  align-items: center;
-  height: 32px;
-  margin-bottom: 8px;
-}
-
-.skill-logo img { max-width: none; }
-.dark .skill-logo img.is-ink { filter: invert(1) hue-rotate(180deg); }
-
-.skill-name {
-  font-family: "tiktok", sans-serif;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.skill-group {
+.skill-row dt {
   font-family: "mono", monospace;
   font-size: 13px;
   color: var(--label-2);
 }
+
+.skill-row dd { margin: 0; }
+
+.list-skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  border: 0;
+}
+
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "tiktok", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.skill img { max-width: none; }
+.dark .skill img.is-ink { filter: invert(1) hue-rotate(180deg); }
 
 /* Languages: the greeting, the language and a CEFR bar (A1 to C2). */
 .list-languages li {
@@ -281,11 +286,85 @@
   font-variation-settings: "wdth" 120;
 }
 
+/* More projects: shorter rows, the same hover and preview. */
+.list-projects.is-compact a { padding: 13px 0 11px; }
+.list-projects.is-compact .list-title { font-size: 22px; letter-spacing: -0.02em; }
+
+/* Desktop: a sticky CV column (vault, stack, languages) beside the projects. */
+@media (min-width: 1024px) {
+  .list-body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 16px;
+  }
+
+  /* Taller than the screen, it scrolls until its bottom shows, then sticks; nothing is ever cut off. */
+  .list-aside {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: min(112px, calc(100svh - var(--aside-height, 0px) - 40px));
+  }
+
+  .list-main { grid-column: 6 / span 7; }
+  .list-aside .list-group { margin-bottom: 56px; }
+  .list-main .list-group { margin-bottom: 72px; }
+  .list-main .list-group:last-child { margin-bottom: 0; }
+
+  .list-projects .list-title { font-size: clamp(24px, 2.2vw, 32px); }
+  .list-projects .list-kind { grid-column: 6 / span 3; }
+  .list-projects .list-stack { grid-column: 9 / span 3; }
+
+  .list-projects.is-compact .list-kind { grid-column: 6 / span 6; }
+  .list-projects.is-compact .list-stack { display: none; }
+
+  .list-aside .list-title { font-size: 22px; }
+
+  .list-aside .list-languages li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 84px 48px;
+    gap: 12px;
+    padding: 12px 0 10px;
+  }
+
+  .list-aside .list-languages li > * { grid-column: auto; }
+  .list-aside .list-languages .list-year { justify-self: end; }
+
+  .list-aside .list-group a.vault-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 16px;
+    padding: 20px 0 18px;
+  }
+
+  .list-aside .vault-title { grid-column: 1; grid-row: 1; font-size: 28px; }
+  .list-aside .list-vault .list-year { grid-column: 2; grid-row: 1; align-self: center; }
+  .list-aside .list-vault .vault-description { grid-column: 1 / -1; }
+}
+
+/* Small laptops: the projects take one more column and drop the stack, so nothing wraps into three lines. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .list-bio,
+  .list-switch { grid-column: 5 / span 8; }
+  .list-main { grid-column: 5 / span 8; }
+  .list-aside { padding-right: 32px; }
+  .list-projects .list-kind,
+  .list-projects.is-compact .list-kind { grid-column: 7 / span 5; }
+  .list-projects .list-stack { display: none; }
+  .list-aside .vault-title { font-size: 24px; white-space: nowrap; }
+}
+
 @media (hover: none), (pointer: coarse) {
   .list-preview { display: none; }
 }
 
 @media (max-width: 1023px) {
+  /* One column: the vault right after the intro, then the work, then the stack and languages. */
+  .list-body { display: flex; flex-direction: column; }
+  .list-aside,
+  .list-main { display: contents; }
+  .list-vault { order: 1; }
+  .list-projects { order: 2; }
+  .list-skills { order: 3; }
+  .list-languages { order: 4; }
   .list-inner { padding: 136px 24px 48px; }
   .list-intro h1 { grid-column: 1 / -1; }
   .list-bio { grid-column: 1 / span 9; }
@@ -294,7 +373,6 @@
   .list-kind { grid-column: 7 / span 3; }
   .list-stack { display: none; }
   .list-year { grid-column: 10 / span 3; }
-  .list-skills ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .list-languages .list-kind { grid-column: 7 / span 2; }
   .lang-meter { grid-column: 9 / span 3; }
   .list-languages .list-year { grid-column: 12; }
@@ -315,8 +393,7 @@
   .list-kind { grid-column: 1; }
   .list-year { grid-column: 2; }
   .list-footer { flex-direction: column; }
-  .list-skills ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .skill { padding: 18px 0 14px; }
+  .skill { font-size: 16px; }
   .list-languages li { grid-template-columns: 1fr auto; gap: 10px 16px; padding: 16px 0 14px; }
   .list-languages .list-kind { grid-column: 1; }
   .list-languages .list-year { grid-column: 2; }

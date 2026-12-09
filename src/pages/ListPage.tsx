@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { additionalProjects, appProjects, webProjects } from "../data/projects";
+import { additionalProjects, appProjects, listFeatured, webProjects } from "../data/projects";
 import { siteContent } from "../data/site";
 import { LanguageList, SkillGrid, VaultRow } from "../components/ListProfile";
 import "../styles/list.css";
@@ -16,11 +16,13 @@ type Row = {
   ink?: string;
 };
 
-const webRows: Row[] = [
+const allRows: Row[] = [
   ...webProjects.map((item) => ({ ...item })),
+  ...appProjects.map((item) => ({ ...item })),
   ...additionalProjects.map((item) => ({ ...item, stack: item.tags })),
 ];
-const codeRows: Row[] = appProjects.map((item) => ({ ...item }));
+const featuredRows = listFeatured.flatMap((title) => allRows.filter((row) => row.title === title));
+const moreRows = allRows.filter((row) => !listFeatured.includes(row.title));
 
 /**
  * The quiet version of the portfolio: every project as a line of text,
@@ -29,6 +31,16 @@ const codeRows: Row[] = appProjects.map((item) => ({ ...item }));
 export function ListPage({ onNavigate }: { onNavigate: (href: string) => void }) {
   const [preview, setPreview] = useState<Row | null>(null);
   const previewRef = useRef<HTMLDivElement>(null);
+  const asideRef = useRef<HTMLDivElement>(null);
+
+  // The CSS needs the column's height to keep it sticky without ever cutting off its bottom.
+  useEffect(() => {
+    const aside = asideRef.current;
+    if (!aside) return;
+    const observer = new ResizeObserver(() => aside.style.setProperty("--aside-height", `${aside.offsetHeight}px`));
+    observer.observe(aside);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -37,7 +49,9 @@ export function ListPage({ onNavigate }: { onNavigate: (href: string) => void })
     const onMove = (event: PointerEvent) => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        previewRef.current?.style.setProperty("transform", `translate3d(${event.clientX + 32}px, ${event.clientY - 105}px, 0)`);
+        // Near the right edge the preview flips to the left of the pointer so it stays on screen.
+        const x = event.clientX > window.innerWidth - 340 ? event.clientX - 312 : event.clientX + 32;
+        previewRef.current?.style.setProperty("transform", `translate3d(${x}px, ${event.clientY - 105}px, 0)`);
       });
     };
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -53,9 +67,9 @@ export function ListPage({ onNavigate }: { onNavigate: (href: string) => void })
     onNavigate("/3d");
   };
 
-  const list = (title: string, rows: Row[]) => (
-    <section className="list-group" aria-labelledby={`list-${title}`}>
-      <h2 id={`list-${title}`}>{title}<span>{rows.length}</span></h2>
+  const list = (id: string, title: string, rows: Row[], compact = false) => (
+    <section className={`list-group list-projects${compact ? " is-compact" : ""}`} aria-labelledby={`list-${id}`}>
+      <h2 id={`list-${id}`}>{title}<span>{rows.length}</span></h2>
       <ul>
         {rows.map((row) => (
           <li key={row.title}>
@@ -89,11 +103,17 @@ export function ListPage({ onNavigate }: { onNavigate: (href: string) => void })
           <a className="list-switch" href="/3d" onClick={toHome}>{siteContent.list.switchLabel} <span aria-hidden="true">→</span></a>
         </header>
 
-        <SkillGrid />
-        {list("Web design", webRows)}
-        {list("Creative code", codeRows)}
-        <LanguageList />
-        <VaultRow />
+        <div className="list-body">
+          <div className="list-aside" ref={asideRef}>
+            <VaultRow />
+            <SkillGrid />
+            <LanguageList />
+          </div>
+          <div className="list-main">
+            {list("selected", "Selected work", featuredRows)}
+            {list("more", "More projects", moreRows, true)}
+          </div>
+        </div>
 
         <footer className="list-footer" id="contact">
           <span>{siteContent.contact.locationLabel}</span>
