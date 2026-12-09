@@ -169,7 +169,6 @@ export function SiteChrome({ path, dark, themeMode, showScrollIndicator, onNavig
     onPointerDown: () => setHintOpen(false),
   };
   const immersive = path === "/3d";
-  const contactHref = immersive ? "/3d#contact" : "/#contact";
   const themeLabel = `THEME[${themeMode[0].toUpperCase()}]`;
   const clockDesktop = `${clockOffset} ${siteContent.location.code} ${clock}`;
   const pointerLabel = `${pad(Math.max(1, pointer.x), 4)} X ${pad(Math.max(1, pointer.y), 4)} Y`;
@@ -189,7 +188,6 @@ export function SiteChrome({ path, dark, themeMode, showScrollIndicator, onNavig
             {immersive
               ? <a href="/" onClick={(event) => navigate(event, "/")}><ScrambleText text="LIST" play={scrambleReady} scrambleColors={false} /></a>
               : <a href="/3d" onClick={(event) => navigate(event, "/3d")}><ScrambleText text="3D VIEW" play={scrambleReady} scrambleColors={false} /></a>}
-            <a href={contactHref} onClick={(event) => navigate(event, contactHref)}><ScrambleText text="CONTACT" play={scrambleReady} scrambleColors={false} /></a>
             <button type="button" aria-label={`Theme: ${themeMode}`} onClick={onToggleTheme} {...hintEvents}><ScrambleText text={themeLabel} play={scrambleReady} scrambleColors={false} /></button>
           </nav>
           <button className={`mobile-menu${menuOpen ? " is-open" : ""}`} type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={toggleMenu}>
@@ -207,7 +205,6 @@ export function SiteChrome({ path, dark, themeMode, showScrollIndicator, onNavig
         <nav id="mobile-navigation" className="mobile-menu-panel" aria-label="Mobile navigation">
           <button type="button" onClick={() => go("/")}><ScrambleText text="LIST" /></button>
           <button type="button" onClick={() => go("/3d")}><ScrambleText text="3D VIEW" startDelayMs={400} /></button>
-          <button type="button" onClick={() => go(contactHref)}><ScrambleText text="CONTACT" startDelayMs={500} /></button>
           <div>
             <span>{`${siteContent.location.city} ${clock}`}</span>
             <button type="button" onClick={onToggleTheme}><ScrambleText text={themeLabel} scrambleColors={false} /></button>
