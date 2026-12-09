@@ -2,9 +2,12 @@
 // Logos: gilbarbara/logos (CC0), simple-icons for WebGL (CC0) and vscode-icons for SQL (MIT),
 // saved once under public/img/skills. They are trademarks of their owners.
 
+// Order of the stack rows on the list page: the front end first, design last.
+export const skillGroups = ["Frontend", "Motion", "3D", "Backend", "Tools", "Design"] as const;
+
 export type Skill = {
   name: string;
-  group: "Design" | "Frontend" | "Motion" | "3D" | "Backend" | "Tools";
+  group: (typeof skillGroups)[number];
   icon: string;
   // Width:height of the logo; from 1.8 up it is a wordmark and is drawn smaller.
   ratio: number;

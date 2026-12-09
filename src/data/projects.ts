@@ -151,3 +151,7 @@ export const additionalProjects = [
     ink: "#11110f",
   },
 ] as const;
+
+// The list page opens with these, in this order; every other project goes under "More projects".
+// The 3D page keeps the arrays above as they are (its WebGL layer follows their order).
+export const listFeatured = ["Jelly Dice", "Ershari", "StickIt", "Unta’l Bakery", "Ocarina of Time", "Ongumi"];
