@@ -22,7 +22,7 @@ export const siteContent = {
   hero: {
     kicker: ["Design", "engineer"],
     principle: "Frontend developer with a designer's eye",
-    bioBeforePrivate: "I'm Cheli, a frontend developer working across performance marketing, design and development at",
+    bioBeforePrivate: "I'm Cheli, a frontend developer building websites, internal tools and data dashboards at",
     bioAfterPrivate: "Outside work I build interactive sites end to end, in React and TypeScript, and I design them too, so nothing gets lost between the idea and the code.",
     privateLabel: "Protected company — enter passcode to reveal",
     headline: ["DESIGNED", "AND BUILT", "END TO END"],
@@ -34,7 +34,7 @@ export const siteContent = {
   list: {
     intro: [
       "I'm Cheli, a frontend developer in Barcelona with a design background. I build React and TypeScript interfaces with motion, 3D and WebGL, and I design what I build, so nothing gets lost between the idea and the code.",
-      "By day I work across performance marketing, design and development. The projects below are what I build around it: web apps, interactive experiments, launch landings and brand sites.",
+      "By day I work in marketing, building websites, internal tools and data visualisation dashboards. The projects below are what I build around it: web apps, interactive experiments, launch landings and brand sites.",
     ],
     switchLabel: "Take the long way: the 3D version",
   },
