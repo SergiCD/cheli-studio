@@ -1,48 +1,60 @@
 # Cheli Studio
 
-Portfolio de **Cheli**, diseñador y desarrollador web en Barcelona. Webs que nacen de la marca: identidad, motion y código, diseñadas y construidas de principio a fin.
+My portfolio as a frontend developer with a design background. It shows the projects I build outside work: web apps, interactive experiments, launch landings and brand sites.
 
-**Web en directo:** https://cheli-studio.vercel.app/
+**Live:** [cheli-studio.vercel.app](https://cheli-studio.vercel.app)
 
-## Qué hay
+![The list view: name, bio, stack and selected work](docs/list.jpg)
 
-| Sección | Qué cuenta |
+## Two ways to see it
+
+The site has two views of the same content, so a visitor can choose how much time they have.
+
+- **The list** (`/`) is the quick version: who I am, my stack, the languages I speak and every project as a line of text. Hovering a project shows a preview of it.
+- **The 3D version** (`/3d`) is the long way round: a WebGL scene with glass shapes, a fluid background and the projects laid out as chapters.
+
+![The 3D version: a glass "hola" over a fluid background](docs/3d.jpg)
+
+Both views read from the same data files in `src/data/`, so a new project only has to be added once:
+
+| File | What it holds |
 |---|---|
-| Hero | «Brands you can scroll through», con un «hola» de cristal en 3D y el fondo fluido en WebGL |
-| About | Retrato con la firma que se dibuja |
-| Web design | Rejilla de webs de marca y un índice con más proyectos |
-| Development | Apps y juguetes interactivos que se pueden abrir |
-| How I work | Cuatro reglas de trabajo |
-| Contacto | La firma de Cheli en cristal 3D y pegatinas de marcas propias (Unta'l, Ongumi) que caen |
+| `projects.ts` | Every project: name, year, link, stack and thumbnail |
+| `profile.ts` | Stack, languages and the Cheli Vault link |
+| `site.ts` | The texts of the site |
 
-## Piezas propias
+## How the 3D part works
 
-- **Formas 3D** en `public/shapes/` y `public/img/cheli.svg`: SVG planos que `WebGLBackground.tsx` extruye con bisel y pinta con el material de cristal.
-  - `hola.svg` sale de TikTok Sans con `scripts/3d/palabra-a-svg.swift` (CoreText, sin dependencias):
-    ```bash
-    swift scripts/3d/palabra-a-svg.swift public/fonts/TikTokSans.woff2 hola 900 public/shapes/hola.svg
-    ```
-  - `cursor.svg` está dibujado a mano; `cheli.svg` es la firma.
-- **Pegatinas** en `public/sticker_img/`: rasterizadas desde los SVG de marca de Unta'l y Ongumi.
-- **Miniaturas** en `public/work/cheli/`: generadas con `scripts/thumbnails.mjs`.
+The glass shapes start as flat SVG drawings in `public/shapes/`. `WebGLBackground.tsx` reads each outline, extrudes it into a 3D object with rounded edges and gives it a glass material. The "hola" was made from a font: a small script, `scripts/3d/palabra-a-svg.swift`, turns a word typed in TikTok Sans into an SVG outline.
 
-## Ejecutarla
+The scene is built with Three.js through React Three Fiber, which lets you describe 3D objects as React components.
 
-Necesita Node.js 22.12 o posterior (`nvm use`).
+## Run it locally
+
+You need Node.js 22 (the exact version is in `.nvmrc`).
 
 ```bash
 npm ci
 npm run dev
 ```
 
-| Comando | Para qué sirve |
+Then open the address the terminal shows.
+
+| Command | What it does |
 |---|---|
-| `npm run dev` | Servidor de desarrollo |
-| `npm run check:assets` | Comprueba que existe cada archivo de `public/` que cita el código |
-| `npm run build` | Tipos y web estática en `dist/` |
-| `npm run verify` | Recursos + build; lo ejecuta GitHub Actions |
-| `npm run preview` | Sirve la compilación |
+| `npm run dev` | Starts the local server |
+| `npm run build` | Checks the types and builds the static site into `dist/` |
+| `npm run verify` | Checks that every image and font the code mentions exists, then builds |
+| `npm run preview` | Serves the build, to check it before publishing |
 
-Stack: React 19, TypeScript, Vite, Three.js con React Three Fiber, Lenis. Despliegue en Vercel (`sergicd`).
+Every push and pull request runs `npm run verify` on GitHub Actions. Merging into `main` publishes the site on Vercel.
 
-Fuentes: TikTok Sans, Geist Mono y Departure Mono, todas con licencia SIL Open Font License.
+## Project thumbnails
+
+The project images in `public/work/cheli/` are generated, not made by hand. `scripts/thumbnails.mjs` opens each project in a browser with Playwright, takes a screenshot and places it on a coloured plate, so they all share the same format.
+
+## Stack
+
+React 19, TypeScript, Vite, Three.js with React Three Fiber, Motion and Lenis for smooth scrolling.
+
+Fonts: TikTok Sans, Geist Mono and Departure Mono, all under the SIL Open Font License.
