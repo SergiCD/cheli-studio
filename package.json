@@ -27,7 +27,7 @@
     "typescript": "7.0.2",
     "vite": "8.1.4"
   },
-  "description": "Portfolio interactivo de Cheli Studio construido con React, TypeScript, Three.js y WebGL.",
+  "description": "Portfolio of Cheli, frontend developer: a quick list view and a 3D version in WebGL.",
   "engines": {
     "node": ">=22.12.0"
   }
