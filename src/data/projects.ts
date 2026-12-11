@@ -87,16 +87,6 @@ export const appProjects = [
     kind: "Web app",
   },
   {
-    title: "Jelly Dice",
-    year: "2026",
-    href: "https://jelly-dice.vercel.app/",
-    image: "/work/cheli/jelly-dice.webp",
-    stack: ["React", "Three.js", "Rapier physics"],
-    imageAlt: "Jelly Dice interactive material and chance experiment",
-    summary: "An experiment in matter and chance: pick a material, roll the dice.",
-    kind: "Interactive toy",
-  },
-  {
     title: "Cheli Vault",
     year: "2026",
     href: "https://cheli-vault.vercel.app/",
@@ -118,6 +108,16 @@ export const appProjects = [
     kind: "Web app",
     status: "WIP",
     cta: "View the code",
+  },
+  {
+    title: "Jelly Dice",
+    year: "2026",
+    href: "https://jelly-dice.vercel.app/",
+    image: "/work/cheli/jelly-dice.webp",
+    stack: ["React", "Three.js", "Rapier physics"],
+    imageAlt: "Jelly Dice interactive material and chance experiment",
+    summary: "An experiment in matter and chance: pick a material, roll the dice.",
+    kind: "Interactive toy",
   },
 ] as const;
 
