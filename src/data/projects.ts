@@ -97,17 +97,16 @@ export const appProjects = [
     kind: "Component library",
   },
   {
-    // Not deployed yet: the card opens the public repo.
+    // Still in progress, so it keeps the WIP tag; the card opens the live demo.
     title: "Budget Control",
     year: "2026",
-    href: "https://github.com/SergiCD/budget-control",
+    href: "https://budget-control-cheli.vercel.app/",
     image: "/work/cheli/budget-control.webp",
     stack: ["React", "IndexedDB", "Zustand"],
     imageAlt: "Budget Control on a phone: December's spending as liquid-glass bubbles, one per category",
     summary: "A mobile-first expense and subscription tracker built around liquid-glass bubbles with physics.",
     kind: "Web app",
     status: "WIP",
-    cta: "View the code",
   },
   {
     title: "Jelly Dice",

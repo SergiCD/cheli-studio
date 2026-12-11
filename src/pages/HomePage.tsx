@@ -205,7 +205,7 @@ export function HomePage({ dark, onNavigate }: HomePageProps) {
                   </div>
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
-                  <span className="app-button">{"cta" in item ? item.cta : "Open app"} <span aria-hidden="true">↗</span></span>
+                  <span className="app-button">Open app <span aria-hidden="true">↗</span></span>
                 </div>
               </a>
             ))}
