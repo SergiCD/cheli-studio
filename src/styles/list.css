@@ -205,6 +205,26 @@
 .dark .skill img:is([src*="typescript"], [src*="javascript"], [src*="php"], [src*="postgresql"]) { filter: grayscale(1) contrast(1.3) brightness(1.4); }
 .dark .skill img[src*="webgl"] { filter: grayscale(1) invert(1); }
 
+/* Background: same row as the compact projects, with more room for long job titles. */
+.list-background li {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 13px 0 11px;
+  border-top: 1px solid var(--line);
+}
+
+.list-group.list-background .list-title {
+  grid-column: 1 / span 6;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.list-background .list-kind { grid-column: 7 / span 4; }
+.list-background .list-year { grid-column: 11 / span 2; }
+
 /* Languages: the greeting, the language and a CEFR bar (A1 to C2). */
 .list-languages li {
   display: grid;
@@ -379,14 +399,15 @@
 }
 
 @media (max-width: 1023px) {
-  /* One column: the vault right after the intro, then the work, then the stack and languages. */
+  /* One column: the vault right after the intro, then the work and background, then the stack and languages. */
   .list-body { display: flex; flex-direction: column; }
   .list-aside,
   .list-main { display: contents; }
   .list-vault { order: 1; }
   .list-projects { order: 2; }
-  .list-skills { order: 3; }
-  .list-languages { order: 4; }
+  .list-background { order: 3; }
+  .list-skills { order: 4; }
+  .list-languages { order: 5; }
   .list-inner { padding: 136px 24px 48px; }
   .list-intro h1 { grid-column: 1 / -1; }
   .list-bio { grid-column: 1 / span 9; }
@@ -416,6 +437,10 @@
   .list-year { grid-column: 2; }
   .list-footer { flex-direction: column; }
   .skill { font-size: 16px; }
+  .list-background li { grid-template-columns: 1fr auto; }
+  .list-group.list-background .list-title { grid-column: 1; }
+  .list-background .list-kind { grid-column: 1 / -1; grid-row: 2; }
+  .list-background .list-year { grid-column: 2; }
   .list-languages li { grid-template-columns: 1fr auto; gap: 10px 16px; padding: 16px 0 14px; }
   .list-languages .list-kind { grid-column: 1; }
   .list-languages .list-year { grid-column: 2; }

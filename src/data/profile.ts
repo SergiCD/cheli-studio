@@ -1,4 +1,4 @@
-// Profile blocks of the list page: skills, languages and the Cheli Vault link.
+// Profile blocks of the list page: skills, background, languages and the Cheli Vault link.
 // Logos: gilbarbara/logos (CC0), simple-icons for WebGL (CC0) and vscode-icons for SQL (MIT),
 // saved once under public/img/skills. They are trademarks of their owners.
 
@@ -41,6 +41,14 @@ export const languages = [
   { name: "Castellano", code: "es", greeting: "Hola", level: "Native" },
   { name: "English", code: "en", greeting: "Hello", level: "B1" },
   { name: "Deutsch", code: "de", greeting: "Hallo", level: "A1" },
+] as const;
+
+// Work and studies, newest first. The current company is left unnamed on purpose.
+export const background = [
+  { title: "Performance Marketing & Web Manager", place: "Full time, Barcelona", years: "2025 – now" },
+  { title: "Web Designer", place: "Same company", years: "2024 – 2025" },
+  { title: "Web App Development (DAW)", place: "Institut Pedralbes, Barcelona", years: "2021 – 2023" },
+  { title: "Independent Designer", place: "Freelance, 3D and graphics", years: "2020 – 2022" },
 ] as const;
 
 export const vault = {

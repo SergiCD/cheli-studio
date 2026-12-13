@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { languages, levels, skillGroups, skills, vault } from "../data/profile";
+import { background, languages, levels, skillGroups, skills, vault } from "../data/profile";
 import { ScrambleText } from "./ScrambleText";
 
 function useReducedMotion() {
@@ -39,6 +39,24 @@ export function SkillGrid() {
           </div>
         ))}
       </dl>
+    </section>
+  );
+}
+
+/** Work and studies in one short block, so nobody has to leave for the CV. */
+export function BackgroundList() {
+  return (
+    <section className="list-group list-background" aria-labelledby="list-background">
+      <h2 id="list-background">Background<span>{background.length}</span></h2>
+      <ul>
+        {background.map((entry) => (
+          <li key={entry.title}>
+            <span className="list-title">{entry.title}</span>
+            <span className="list-kind">{entry.place}</span>
+            <span className="list-year">{entry.years}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
