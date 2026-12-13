@@ -10,7 +10,7 @@ My portfolio as a frontend developer with a design background. It shows the proj
 
 The site has two views of the same content, so a visitor can choose how much time they have.
 
-- **The list** (`/`) is the quick version: who I am, my stack, the languages I speak and every project as a line of text. Hovering a project shows a preview of it.
+- **The list** (`/`) is the quick version: who I am, my stack, where I have worked and studied, the languages I speak and every project as a line of text. Hovering a project shows a preview of it.
 - **The 3D version** (`/3d`) is the long way round: a WebGL scene with glass shapes, a fluid background and the projects laid out as chapters.
 
 ![The 3D version: a glass "hola" over a fluid background](docs/3d.jpg)
@@ -20,7 +20,7 @@ Both views read from the same data files in `src/data/`, so a new project only h
 | File | What it holds |
 |---|---|
 | `projects.ts` | Every project: name, year, link, stack and thumbnail |
-| `profile.ts` | Stack, languages and the Cheli Vault link |
+| `profile.ts` | Stack, background, languages and the Cheli Vault link |
 | `site.ts` | The texts of the site |
 
 ## How the 3D part works
@@ -52,6 +52,8 @@ Every push and pull request runs `npm run verify` on GitHub Actions. Merging int
 ## Project thumbnails
 
 The project images in `public/work/cheli/` are generated, not made by hand. `scripts/thumbnails.mjs` opens each project in a browser with Playwright, takes a screenshot and places it on a coloured plate, so they all share the same format.
+
+The picture shown when someone shares the link, `public/img/og.jpg`, is made the same way from the 3D opening, with `scripts/og-image.mjs`.
 
 ## Stack
 
