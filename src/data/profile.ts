@@ -48,7 +48,7 @@ export const background = [
   { title: "Performance Marketing & Web Manager", place: "Full time, Barcelona", years: "2025 – now" },
   { title: "Web Designer", place: "Same company", years: "2024 – 2025" },
   { title: "Web App Development (DAW)", place: "Institut Pedralbes, Barcelona", years: "2021 – 2023" },
-  { title: "Independent Designer", place: "Freelance, 3D and graphics", years: "2020 – 2022" },
+  { title: "Independent Designer", place: "Freelance, 3D and websites", years: "2020 – 2022" },
 ] as const;
 
 export const vault = {
