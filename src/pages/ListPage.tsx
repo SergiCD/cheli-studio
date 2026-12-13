@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { additionalProjects, appProjects, listFeatured, listHidden, webProjects } from "../data/projects";
 import { siteContent } from "../data/site";
-import { LanguageList, SkillGrid, VaultRow } from "../components/ListProfile";
+import { BackgroundList, LanguageList, SkillGrid, VaultRow } from "../components/ListProfile";
 import "../styles/list.css";
 
 type Row = {
@@ -117,6 +117,7 @@ export function ListPage({ onNavigate }: { onNavigate: (href: string) => void })
           <div className="list-main">
             {list("selected", "Selected work", featuredRows)}
             {list("more", "More projects", moreRows, true)}
+            <BackgroundList />
           </div>
         </div>
 
